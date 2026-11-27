@@ -86,7 +86,7 @@ def main():
     first_run = not db
 
     first = get(LIST_URL.format(1))
-    total = int(TOTAL_RE.search(re.sub(r"<[^>]+>", " ", first)).group(1))
+    total = int(TOTAL_RE.search(html.unescape(re.sub(r"<[^>]+>", " ", first))).group(1))
     pages = -(-total // PER_PAGE)
     print(f"{total} listings on {pages} pages; {len(db)} already known", flush=True)
 
